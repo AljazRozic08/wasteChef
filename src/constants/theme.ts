@@ -1,0 +1,21 @@
+export const Theme = {
+  colors: {
+    background: '#F6F7F1',
+    surface: '#FFFFFF',
+    ink: '#243328',
+    muted: '#778377',
+    line: '#E4E9E0',
+    forest: '#356B49',
+    forestDark: '#244C34',
+    leaf: '#DCEBCC',
+    orange: '#C5743E',
+    orangeSoft: '#FFF0E1',
+    lavender: '#F0EBF8',
+    blue: '#E8F0F6',
+    red: '#B74E42',
+    redSoft: '#FCE9E5',
+  },
+  spacing: { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 24, xxxl: 32 },
+  radius: { sm: 8, md: 12, lg: 18, pill: 999 },
+  font: { body: 'System', heading: 'System' },
+} as const;
