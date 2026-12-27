@@ -29,26 +29,38 @@ Posnetke dodajta v `docs/screenshots/` po zagonu na telefonu ali emulatorju in j
 
 ## Namestitev in zagon
 
-Potrebujeta Node.js in npm. V mapi projekta zaženita:
+Potrebujeta Node.js in npm. V mapi projekta za prvi zagon namestita pakete, nato zaženita razvojni strežnik za lokalno omrežje:
 
 ```bash
-npm install
-npx expo start
+npm.cmd install
+npm.cmd run start:lan
 ```
 
-Skenirajta QR-kodo z Expo Go ali odprite Android emulator. Za spletni predogled:
+Telefon in računalnik morata biti povezana v isto Wi‑Fi omrežje. Na iPhonu odpri Expo Go in izberi **Scan QR code**; QR-kodo lahko prebereš tudi z aplikacijo Kamera. Ko iOS vpraša za dovoljenje dostopa do lokalnega omrežja, izberi **Allow**. Če je bilo dovoljenje prej zavrnjeno, ga omogoči v nastavitvah iPhona pri dovoljenjih aplikacije Expo Go. Na fizičnem telefonu ne vpisuj `localhost`: ta naslov pomeni telefon sam, ne računalnika z Metro strežnikom. Če Windows ob prvem zagonu vpraša za dovoljenje požarnega zidu, dovoli dostop v zasebnem omrežju.
+
+Projekt uporablja Expo SDK 58. Expo Go na iPhonu mora zato podpirati SDK 58; posodobi ga v App Store. Uradna izbira različice za iOS je [Expo Go za SDK 58](https://expo.dev/go?platform=ios&device=true&sdkVersion=58). Če Expo Go javi, da projekt ni združljiv, najprej preveri različico aplikacije na telefonu.
+
+`start:lan` zažene Metro v načinu LAN in počisti star predpomnilnik. Tunel za vajo ni potreben. Za `npx expo start --tunnel` je potrebna prijava v Expo račun; če tunel ne deluje, uporabita LAN zgornji ukaz.
+
+Za spletni predogled:
 
 ```bash
-npx expo start --web
+npm.cmd run web
+```
+
+Za Android emulator (če je nameščen in zagnan):
+
+```bash
+npm.cmd run android
 ```
 
 Preverjanje kakovosti kode:
 
 ```bash
-npm run lint
-npx tsc --noEmit
-npx expo install --check
-npx expo export --platform android
+npm.cmd run lint
+npx.cmd tsc --noEmit
+npx.cmd expo install --check
+npx.cmd expo export --platform android
 ```
 
 ## Struktura
@@ -82,5 +94,4 @@ Naloge, razdelitev in dnevnik sta v `docs/work-plan.md`. Testni scenarij je v `d
 ## Tehnologije
 
 Expo, React Native, TypeScript, Expo Router in AsyncStorage. Viri: [Expo tutorial](https://docs.expo.dev/tutorial/overview/), [Expo navigation](https://docs.expo.dev/develop/app-navigation/), [AsyncStorage](https://docs.expo.dev/versions/latest/sdk/async-storage/).
-
 
